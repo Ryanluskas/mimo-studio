@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fff8ed;
+  --paper-deep: #f5eadd;
+  --ink: #292329;
+  --muted: #61534f;
+  --red: #bc3f30;
+  --coral: #ef785d;
+  --gold: #f3cc69;
+  --iris: #c9b8ed;
+  --leaf: #acc4a0;
+  --line: #d9cbbb;
+  --display: "Bricolage Grotesque Variable", "Arial", sans-serif;
+  --body: "Manrope Variable", "Arial", sans-serif;
+  --mono: ui-monospace, "Courier New", monospace;
+  --shell-width: 1600px;
+  --gutter: clamp(24px, 5.3vw, 92px);
+  --header-height: 77px;
+  --paper-fiber: url("/images/fibra.svg");
+}
