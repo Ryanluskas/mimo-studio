@@ -1,8 +1,21 @@
 # Mimo Studio
 
-Landing page em português para um estúdio de produtos personalizados. Uma caneca de cerâmica passa pela queda, pela cor e pela impressão antes de chegar ao personalizador. A marca é provisória e o catálogo é demonstrativo.
+Landing page interativa para um estúdio de produtos personalizados. Uma caneca de cerâmica muda ao longo da rolagem até chegar ao personalizador, onde o visitante escolhe cor, estampa e texto e monta um pedido de orçamento.
 
-## Desenvolvimento
+![Capa do projeto Mimo Studio](.github/cover.png)
+
+[Ver a experiência em imagens](docs/RELATORIO_FINAL.md#capturas-do-build-de-produção)
+
+## O que o projeto faz
+
+- Usa uma única caneca modelada em código nas cenas de queda, explosão e aplicação da estampa.
+- Permite girar a caneca e experimentar quatro cores e quatro estampas com um nome ou frase.
+- Monta uma mensagem de orçamento pronta para copiar. O atalho para WhatsApp aparece quando há um número configurado.
+- Mantém a personalização em uma prévia 2D quando WebGL está indisponível. As cenas também têm versões estáticas para movimento reduzido.
+
+A marca é provisória e o catálogo é demonstrativo. A aplicação usa Next.js, TypeScript, Three.js, React Three Fiber e GSAP.
+
+## Rodar localmente
 
 Use Node.js 22 ou mais recente e npm.
 
@@ -11,7 +24,13 @@ npm ci
 npm run dev
 ```
 
-Abra `http://localhost:3000`. A página funciona com os assets locais e sem variáveis de ambiente. O orçamento gera uma mensagem copiável com as opções escolhidas.
+Abra [localhost:3000](http://localhost:3000). As imagens e fontes ficam no projeto, e o modo demonstrativo funciona sem variáveis de ambiente.
+
+## Configuração e publicação
+
+- Ajuste identidade, textos e categorias em `src/config/brand.ts`, `src/config/content.ts`, `src/config/products.ts` e `src/styles/theme.css`.
+- Copie `.env.example` para `.env.local`. Configure `NEXT_PUBLIC_WHATSAPP_NUMBER` quando houver um número oficial e `NEXT_PUBLIC_SITE_URL` com a URL canônica antes de publicar.
+- Na Vercel, selecione o preset **Next.js** e configure as variáveis do projeto. O comando de build é `npm run build`.
 
 ## Validação
 
@@ -23,16 +42,10 @@ npx playwright install chromium
 npm test
 ```
 
-O Playwright inicia o build de produção na porta 3100. Em um ambiente com Chromium instalado, defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` com o caminho do binário. Para conferir uma instância que já esteja rodando, defina `PLAYWRIGHT_BASE_URL` com sua URL.
+O Playwright serve o build de produção na porta 3100. Use `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` para indicar um Chromium já instalado ou `PLAYWRIGHT_BASE_URL` para conferir uma instância que esteja rodando.
 
-## Configuração e publicação
-
-- Use `src/config/brand.ts`, `src/config/content.ts`, `src/config/products.ts` e `src/styles/theme.css` para ajustar identidade, textos e categorias.
-- Copie `.env.example` para `.env.local` e configure `NEXT_PUBLIC_WHATSAPP_NUMBER` quando houver um número oficial. Configure `NEXT_PUBLIC_SITE_URL` com a URL canônica antes de publicar.
-- Na Vercel, importe o repositório, selecione o preset **Next.js**, configure as variáveis necessárias e faça o deploy autorizado. O build padrão é `npm run build`.
-
-## Entrega
+## Documentação
 
 - [Direção criativa](docs/DIRECAO_CRIATIVA.md)
 - [Personalização da marca](docs/PERSONALIZACAO_DA_MARCA.md)
-- [Relatório de entrega e capturas](docs/RELATORIO_FINAL.md)
+- [Arquitetura, verificação e capturas](docs/RELATORIO_FINAL.md)
