@@ -4,7 +4,7 @@ Landing page interativa para um estúdio de produtos personalizados. Uma caneca 
 
 ![Capa do projeto Mimo Studio](.github/cover.png)
 
-[Ver a experiência em imagens](docs/RELATORIO_FINAL.md#capturas-do-build-de-produção)
+[Abrir a demonstração](https://personalizadosss.vercel.app/) · [Ver a experiência em imagens](docs/RELATORIO_FINAL.md#capturas-do-build-de-produção)
 
 ## O que o projeto faz
 
